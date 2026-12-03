@@ -1,0 +1,11 @@
+[package]
+name = "rustquant-statistic-wasm"
+version = "0.4.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+num = { version = "0.4", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+RustQuant_utils = "=0.4.0"

@@ -1,0 +1,5 @@
+date,symbol,instrumentType,quantity,activityType,unitPrice,currency,fee,tax,amount,fxRate,subtype
+2024-01-02,,,,DEPOSIT,,USD,0,0,20000,,
+2024-01-03,VOO,EQUITY,25,BUY,400,USD,0,0,10000,,
+2024-01-03,QQQ,EQUITY,20,BUY,400,USD,0,0,8000,,
+2024-01-03,MSFT,EQUITY,5,BUY,400,USD,0,0,2000,,

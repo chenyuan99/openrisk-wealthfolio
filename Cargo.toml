@@ -1,0 +1,24 @@
+[package]
+name = "openrisk-wealthfolio-engine"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+
+ndarray = "0.17"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+RustQuant_math = "=0.4.0"
+stochastic-rs-quant = { version = "=2.6.2", default-features = false }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rustquant-statistic-wasm = { path = "vendor/rustquant-statistic" }
+stochastic-risk-wasm = { path = "vendor/stochastic-risk" }
+
+getrandom = { version = "0.2", features = ["custom"] }
+

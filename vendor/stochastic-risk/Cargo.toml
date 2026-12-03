@@ -1,0 +1,9 @@
+[package]
+name = "stochastic-risk-wasm"
+version = "2.6.2"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+ndarray = "0.17"
+stochastic-rs-distributions = { version = "=2.6.2", default-features = false }

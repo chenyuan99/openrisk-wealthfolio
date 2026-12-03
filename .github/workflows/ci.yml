@@ -1,0 +1,63 @@
+name: Build and validate
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.8.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: cargo fmt --check
+      - run: cargo test --locked
+      - run: cargo clippy --locked -- -D warnings
+      - run: cargo build --locked --release --target wasm32-unknown-unknown
+      - run: pnpm build
+      - run: |
+          mkdir -p dist/assets
+          cp target/wasm32-unknown-unknown/release/openrisk_wealthfolio_engine.wasm dist/assets/openrisk.wasm
+          node scripts/smoke-wasm.mjs
+          node scripts/license-notices.mjs
+          VERSION=$(node -p "require('./manifest.json').version")
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "Tag does not match addon manifest version"; exit 1
+          fi
+          zip -r "openrisk-wealthfolio-v$VERSION.zip" manifest.json dist LICENSE
+          sha256sum "openrisk-wealthfolio-v$VERSION.zip" > "openrisk-wealthfolio-v$VERSION.zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openrisk-wealthfolio
+          path: |
+            openrisk-wealthfolio-v*.zip
+            openrisk-wealthfolio-v*.zip.sha256
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: openrisk-wealthfolio
+      - run: gh release create "$GITHUB_REF_NAME" openrisk-wealthfolio-v*.zip openrisk-wealthfolio-v*.zip.sha256 --verify-tag --title "OpenRisk $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}

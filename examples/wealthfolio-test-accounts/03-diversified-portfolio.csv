@@ -1,0 +1,5 @@
+date,symbol,instrumentType,quantity,activityType,unitPrice,currency,fee,tax,amount,fxRate,subtype
+2024-01-02,,,,DEPOSIT,,USD,0,0,20000,,
+2024-01-03,VOO,EQUITY,25,BUY,400,USD,0,0,10000,,
+2024-01-03,BND,EQUITY,100,BUY,75,USD,0,0,7500,,
+2024-01-03,GLD,EQUITY,12.5,BUY,200,USD,0,0,2500,,

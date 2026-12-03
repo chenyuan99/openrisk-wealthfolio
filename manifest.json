@@ -1,0 +1,57 @@
+{
+  "id": "openrisk",
+  "name": "OpenRisk",
+  "version": "0.1.2",
+  "description": "Local portfolio market risk analytics",
+  "author": "Yuan Chen",
+  "main": "dist/addon.js",
+  "sdkVersion": "3.13.0",
+  "minWealthfolioVersion": "3.13.0",
+  "enabled": true,
+  "contributes": {
+    "routes": [
+      {
+        "id": "risk"
+      }
+    ],
+    "links": {
+      "sidebar": [
+        {
+          "id": "risk",
+          "route": "risk",
+          "label": "Market Risk",
+          "icon": "puzzle-piece",
+          "order": 100
+        }
+      ]
+    }
+  },
+  "permissions": [
+    {
+      "category": "accounts",
+      "functions": [
+        "getAll"
+      ],
+      "purpose": "Select a portfolio account"
+    },
+    {
+      "category": "portfolio",
+      "functions": [
+        "getHoldings"
+      ],
+      "purpose": "Read current holdings and valuations"
+    },
+    {
+      "category": "quotes",
+      "functions": [
+        "getHistory"
+      ],
+      "purpose": "Read historical prices for local risk calculations"
+    }
+  ],
+  "hostDependencies": {
+    "react": "^19.2.0",
+    "@wealthfolio/addon-sdk": "^3.13.0"
+  }
+}
+

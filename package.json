@@ -1,0 +1,14 @@
+{
+  "name": "openrisk-wealthfolio",
+  "version": "0.1.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild ui/addon.jsx --bundle --format=esm --external:react --external:@wealthfolio/addon-sdk --outfile=dist/addon.js",
+    "test": "node --test ui/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
+
